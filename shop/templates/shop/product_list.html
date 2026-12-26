@@ -2,14 +2,21 @@
 
 {% block content %}
     <h1>Stock: {{ products|length }} products</h1>
-        <p><a href="{% url 'product_add' %}" style="color: var(--green);">+ Add product</a></p>
+    <p><a href="{% url 'product_add' %}" style="color: var(--green);">+ Add product</a></p>
     <table>
-        <tr><th>Name</th><th>Price</th><th>Quantity</th></tr>
+        <tr><th>Name</th><th>Price</th><th>Quantity</th><th>Actions</th></tr>
         {% for product in products %}
         <tr>
             <td>{{ product.name }}</td>
             <td>${{ product.price }}</td>
             <td>{{ product.quantity }}</td>
+            <td>
+                <a href="{% url 'product_edit' product.pk %}" style="color: var(--green);">Edit</a>
+                <form method="post" action="{% url 'product_delete' product.pk %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" style="display:inline; width:auto; color:#C0392B;" onclick="return confirm('Delete this product?')">Delete</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>
