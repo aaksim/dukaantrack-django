@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DukaanTrack - Login</title>
+    <style>
+        body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#FAF6F0; font-family:'Segoe UI', sans-serif; }
+        form { width:85%; max-width:340px; }
+        h1 { color:#2F6B4F; }
+        input, button { box-sizing:border-box; width:100%; padding:12px; margin:6px 0 14px; border:1px solid #E3DDD3; border-radius:10px; font-size:16px; }
+        button { background:#2F6B4F; color:white; border:0; }
+    </style>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <h1>DukaanTrack</h1>
+        {% if form.errors %}<p>Wrong username or password.</p>{% endif %}
+        <label>Username</label>
+        <input type="text" name="username" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit">Log in</button>
+    </form>
+</body>
+</html>

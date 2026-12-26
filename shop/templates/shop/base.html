@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>DukaanTrack</title>
+    <style>
+        :root { --bg:#FAF6F0; --card:#FFFDF9; --text:#221F1A; --line:#E3DDD3; --green:#2F6B4F; }
+        body.dark { --bg:#14120F; --card:#1C1A16; --text:#F2EEE6; --line:#2E2B25; --green:#4E9A72; }
+        body { margin:0; font-family:'Segoe UI', sans-serif; background:var(--bg); color:var(--text); }
+        nav { position:fixed; top:0; bottom:0; left:0; width:220px; padding:16px; background:var(--card); border-right:1px solid var(--line); }
+        nav h2 { color:var(--green); }
+        nav a, button { display:block; box-sizing:border-box; width:100%; margin-bottom:8px; padding:12px; border:0; border-radius:10px; text-align:left; text-decoration:none; font-size:15px; background:none; color:var(--text); cursor:pointer; }
+        main { margin-left:253px; padding:30px; max-width:900px; }
+        table { width:100%; border-collapse:collapse; }
+        th, td { padding:14px 0; text-align:left; border-bottom:1px solid var(--line); }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>DukaanTrack</h2>
+        <a href="/">Stock</a>
+        <a href="/admin/">Admin</a>
+        <button onclick="toggleDark()">Dark / Light</button>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <script>
+        if (localStorage.getItem('dark') === '1') document.body.classList.add('dark');
+        function toggleDark() {
+            const on = document.body.classList.toggle('dark');
+            localStorage.setItem('dark', on ? '1' : '0');
+        }
+    </script>
+</body>
+</html>

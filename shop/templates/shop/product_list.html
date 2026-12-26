@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+    <h1>Stock: {{ products|length }} products</h1>
+        <p><a href="{% url 'product_add' %}" style="color: var(--green);">+ Add product</a></p>
+    <table>
+        <tr><th>Name</th><th>Price</th><th>Quantity</th></tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>${{ product.price }}</td>
+            <td>{{ product.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
