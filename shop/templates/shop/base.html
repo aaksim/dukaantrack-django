@@ -4,33 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DukaanTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#FAF6F0; --card:#FFFDF9; --text:#221F1A; --line:#E3DDD3; --green:#2F6B4F; }
-        body.dark { --bg:#14120F; --card:#1C1A16; --text:#F2EEE6; --line:#2E2B25; --green:#4E9A72; }
-        body { margin:0; font-family:'Segoe UI', sans-serif; background:var(--bg); color:var(--text); }
-        nav { position:fixed; top:0; bottom:0; left:0; width:220px; padding:16px; background:var(--card); border-right:1px solid var(--line); }
-        nav h2 { color:var(--green); }
-        button { border:0; background:none; color:var(--text); font-size:15px; cursor:pointer; }
-        nav a, nav button { display:block; box-sizing:border-box; width:100%; padding:12px; text-align:left; text-decoration:none; font-size:15px; color:var(--text); }
-        main { margin-left:253px; padding:30px; max-width:900px; }
-        input { padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); }
-        main form p ~ button { background:var(--green); color:white; padding:11px 22px; border-radius:10px; margin-bottom:20px; }
-        table { width:100%; border-collapse:collapse; }
-        th, td { padding:14px 6px; text-align:left; border-bottom:1px solid var(--line); }
+        :root { --bg:#FAF6F0; --card:#FFFDF9; --text:#221F1A; --muted:#7A7266; --line:#E3DDD3; --green:#2F6B4F; --soft:#ECF3EF; }
+        body.dark { --bg:#14120F; --card:#1C1A16; --text:#F2EEE6; --muted:#9C968A; --line:#2E2B25; --green:#4E9A72; --soft:#1B2A22; }
+        * { box-sizing:border-box; font-family:'Cairo','Segoe UI',sans-serif; }
+        body { margin:0; background:var(--bg); color:var(--text); }
+        nav { position:fixed; top:0; bottom:0; left:0; width:240px; padding:16px; background:var(--card); border-right:1px solid var(--line); }
+        .logo { font-size:21px; font-weight:700; margin-bottom:18px; }
+        .logo b { color:var(--green); }
+        nav a, nav button { display:block; width:100%; padding:13px 16px; margin-bottom:6px; border:1px solid transparent; border-radius:14px; background:none; color:var(--text); font-size:15px; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }
+        nav a.on { background:var(--soft); color:var(--green); border-color:var(--green); }
+        nav a.new { background:var(--green); color:white; text-align:center; padding:16px; margin-bottom:12px; }
+        main { margin-left:240px; padding:40px 24px; }
+        .wrap { max-width:850px; margin:0 auto; }
+        h1 { font-size:34px; margin:0 0 20px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+        main p > a[href="/add/"] { display:block; background:var(--green); color:white !important; text-align:center; text-decoration:none; padding:18px; border-radius:14px; font-size:18px; font-weight:700; }
+        table { width:100%; border-collapse:collapse; margin-top:20px; }
+        th { color:var(--muted); font-weight:400; font-size:14px; }
+        th, td { padding:16px 6px; text-align:left; border-bottom:1px solid var(--line); }
+        td:first-child { font-weight:700; }
+        td:nth-child(2) { font-family:'Oswald',sans-serif; font-size:21px; }
+        td a { margin-right:14px; font-weight:600; text-decoration:none; }
+        td button { border:0; background:none; color:var(--text); font-weight:600; font-size:15px; cursor:pointer; }
+        label { font-weight:600; }
+        main input { display:block; width:100%; margin-top:6px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); font-size:16px; }
+        main form p ~ button { width:100%; border:0; background:var(--green); color:white; padding:16px; border-radius:14px; font-size:17px; font-weight:700; cursor:pointer; }
         @media (max-width:700px) {
-            nav { top:auto; right:0; width:auto; display:flex; padding:6px; border-right:0; border-top:1px solid var(--line); }
-            nav h2 { display:none; }
-            nav a, nav > button, nav form { flex:1; }
-            nav a, nav button { text-align:center; font-size:13px; }
-            main { margin-left:0; padding:16px 16px 90px; }
+            nav { top:auto; right:0; width:auto; display:flex; align-items:center; padding:6px; border-right:0; border-top:1px solid var(--line); }
+            .logo, nav a.new { display:none; }
+            nav > a, nav > button, nav form { flex:1; margin:0; }
+            nav a, nav button { text-align:center; font-size:12px; padding:10px 4px; margin:0; }
+            main { margin-left:0; padding:20px 16px 90px; }
+            th, td { padding:12px 3px; font-size:14px; }
         }
     </style>
 </head>
 <body>
     <nav>
-        <h2>DukaanTrack</h2>
-        <a href="{% url 'product_list' %}">Stock</a>
-        <a href="{% url 'debt_list' %}">Debts</a>
+        <div class="logo"><b>Dukaan</b>Track</div>
+        <a class="new" href="{% url 'debt_list' %}">+ New debt</a>
+        <a href="{% url 'product_list' %}" {% if request.path == '/' %}class="on"{% endif %}>Stock</a>
+        <a href="{% url 'debt_list' %}" {% if request.path == '/debts/' %}class="on"{% endif %}>Debts</a>
         <button onclick="toggleDark()">Dark / Light</button>
         <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
@@ -38,7 +53,9 @@
         </form>
     </nav>
     <main>
-        {% block content %}{% endblock %}
+        <div class="wrap">
+            {% block content %}{% endblock %}
+        </div>
     </main>
     <script>
         if (localStorage.getItem('dark') === '1') document.body.classList.add('dark');
