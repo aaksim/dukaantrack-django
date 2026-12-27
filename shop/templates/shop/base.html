@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
@@ -46,7 +46,7 @@
         <a class="new" href="{% url 'debt_list' %}">+ New debt</a>
         <a href="{% url 'product_list' %}" {% if request.path == '/' %}class="on"{% endif %}>Stock</a>
         <a href="{% url 'debt_list' %}" {% if request.path == '/debts/' %}class="on"{% endif %}>Debts</a>
-        <button onclick="toggleDark()">Dark / Light</button>
+        <a href="/dashboard/">Dashboard</a> <button onclick="toggleDark()">Dark / Light</button>
         <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit">Log out</button>

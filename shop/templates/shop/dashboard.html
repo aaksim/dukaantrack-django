@@ -1,0 +1,19 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+    <table>
+        <tr><td>Products</td><td>{{ count }}</td></tr>
+        <tr><td>Stock value</td><td>${{ value|floatformat:2 }}</td></tr>
+        <tr><td>Owed to you</td><td>${{ total|floatformat:2 }}</td></tr>
+        <tr><td>Low stock (5 or less)</td><td>{{ low|length }}</td></tr>
+    </table>
+    <table>
+        <tr><th>Low stock product</th><th>Quantity</th></tr>
+        {% for p in low %}
+        <tr><td>{{ p.name }}</td><td>{{ p.quantity }}</td></tr>
+        {% empty %}
+        <tr><td>All good</td><td></td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

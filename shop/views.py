@@ -70,3 +70,16 @@ def debt_paid(request, pk):
         debt.paid = True
         debt.save()
     return redirect('debt_list')
+
+
+
+@login_required
+def dashboard(request):
+    products = Product.objects.filter(owner=request.user)
+    debts = Debt.objects.filter(owner=request.user, paid=False)
+    return render(request, 'shop/dashboard.html', {
+        'count': products.count(),
+        'value': sum(p.price * p.quantity for p in products),
+        'total': debts.aggregate(Sum('amount'))['amount__sum'] or 0,
+        'low': products.filter(quantity__lte=5),
+    })
