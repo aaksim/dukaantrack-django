@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DukaanTrack</title>
     <style>
         :root { --bg:#FAF6F0; --card:#FFFDF9; --text:#221F1A; --line:#E3DDD3; --green:#2F6B4F; }
@@ -9,18 +10,32 @@
         body { margin:0; font-family:'Segoe UI', sans-serif; background:var(--bg); color:var(--text); }
         nav { position:fixed; top:0; bottom:0; left:0; width:220px; padding:16px; background:var(--card); border-right:1px solid var(--line); }
         nav h2 { color:var(--green); }
-        nav a, button { display:block; box-sizing:border-box; width:100%; margin-bottom:8px; padding:12px; border:0; border-radius:10px; text-align:left; text-decoration:none; font-size:15px; background:none; color:var(--text); cursor:pointer; }
+        button { border:0; background:none; color:var(--text); font-size:15px; cursor:pointer; }
+        nav a, nav button { display:block; box-sizing:border-box; width:100%; padding:12px; text-align:left; text-decoration:none; font-size:15px; color:var(--text); }
         main { margin-left:253px; padding:30px; max-width:900px; }
+        input { padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); }
+        main form p ~ button { background:var(--green); color:white; padding:11px 22px; border-radius:10px; margin-bottom:20px; }
         table { width:100%; border-collapse:collapse; }
-        th, td { padding:14px 0; text-align:left; border-bottom:1px solid var(--line); }
+        th, td { padding:14px 6px; text-align:left; border-bottom:1px solid var(--line); }
+        @media (max-width:700px) {
+            nav { top:auto; right:0; width:auto; display:flex; padding:6px; border-right:0; border-top:1px solid var(--line); }
+            nav h2 { display:none; }
+            nav a, nav > button, nav form { flex:1; }
+            nav a, nav button { text-align:center; font-size:13px; }
+            main { margin-left:0; padding:16px 16px 90px; }
+        }
     </style>
 </head>
 <body>
     <nav>
         <h2>DukaanTrack</h2>
-        <a href="/">Stock</a>
-        <a href="/admin/">Admin</a>
+        <a href="{% url 'product_list' %}">Stock</a>
+        <a href="{% url 'debt_list' %}">Debts</a>
         <button onclick="toggleDark()">Dark / Light</button>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
     </nav>
     <main>
         {% block content %}{% endblock %}

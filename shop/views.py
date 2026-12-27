@@ -1,7 +1,8 @@
 from django.contrib.auth.decorators import login_required
+from django.db.models import Sum
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Product
-from .forms import ProductForm
+from .models import Product, Debt
+from .forms import ProductForm, DebtForm
 
 
 @login_required
@@ -35,3 +36,23 @@ def product_delete(request, pk):
     if request.method == 'POST':
         product.delete()
     return redirect('product_list')
+
+
+@login_required
+def debt_list(request):
+    form = DebtForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        return redirect('debt_list')
+    debts = Debt.objects.filter(paid=False)
+    total = debts.aggregate(Sum('amount'))['amount__sum'] or 0
+    return render(request, 'shop/debt_list.html', {'debts': debts, 'form': form, 'total': total})
+
+
+@login_required
+def debt_paid(request, pk):
+    debt = get_object_or_404(Debt, pk=pk)
+    if request.method == 'POST':
+        debt.paid = True
+        debt.save()
+    return redirect('debt_list')
